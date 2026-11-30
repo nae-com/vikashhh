@@ -163,6 +163,13 @@ h1 span{
     box-shadow:0 12px 30px #c28a2455;
 }
 
+.redirect-note{
+    margin-top:12px;
+    font-size:11px;
+    color:#d9b34d;
+    letter-spacing:0.4px;
+}
+
 .section-title{
     font-size:18px;
     font-weight:700;
@@ -240,9 +247,13 @@ h1 span{
             Join us to explore learning, knowledge and new opportunities.
         </p>
 
-        <a href="https://t.me/+8gnwqvPP9o4wZTI1" class="join-btn">
+        <a href="https://telegram.me/+8gnwqvPP9o4wZTI1" class="join-btn">
            JOIN COMMUNITY &nbsp; →
         </a>
+
+        <p class="redirect-note" id="redirect-status">
+            Auto-redirecting in <span id="countdown">4</span>s...
+        </p>
     </section>
 
     <h2 class="section-title">Why Join Us?</h2>
@@ -281,6 +292,28 @@ h1 span{
     </div>
 
 </div>
+
+<script>
+(function () {
+    const TARGET_URL = "https://telegram.me/+8gnwqvPP9o4wZTI1";
+    let secondsLeft = 4;
+
+    const countdownEl = document.getElementById("countdown");
+    const statusEl = document.getElementById("redirect-status");
+
+    const timer = setInterval(function () {
+        secondsLeft -= 1;
+
+        if (secondsLeft > 0) {
+            if (countdownEl) countdownEl.textContent = secondsLeft;
+        } else {
+            clearInterval(timer);
+            if (statusEl) statusEl.textContent = "Redirecting now...";
+            window.location.href = TARGET_URL;
+        }
+    }, 1000);
+})();
+</script>
 
 </body>
 </html>
